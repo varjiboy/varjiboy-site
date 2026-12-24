@@ -1,0 +1,135 @@
+/* Varjiboy — single page site */
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { height:100%; }
+
+body {
+  background:#000;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display',Helvetica,Arial,sans-serif;
+}
+
+/* ---------- starfield ---------- */
+#stars {
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:1;
+  pointer-events:none;
+}
+
+/* ---------- spinning head ---------- */
+.scene {
+  position:relative;
+  width:160px;
+  height:160px;
+  z-index:3;
+}
+
+.head {
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:128px;
+  height:128px;
+  margin:-64px 0 0 -64px;
+  transform-style:preserve-3d;
+  animation:headspin 14s linear infinite;
+}
+
+@keyframes headspin {
+  from { transform:rotateX(-18deg) rotateY(0deg); }
+  to   { transform:rotateX(-18deg) rotateY(360deg); }
+}
+
+.face {
+  position:absolute;
+  width:128px;
+  height:128px;
+  image-rendering:pixelated;
+  backface-visibility:hidden;
+  background-repeat:no-repeat;
+  background-size:cover;
+}
+
+/* skin faces — 8x8 crops of Varjiboy's 64x64 skin, inlined as data URIs */
+.face[data-face="front"]  { transform:translateZ(64px);                 background-image:url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAASElEQVR4nGP8f6X1PwMewIRPkjgFNhYiDHe8wxhsLETggshiTNlf0hhuoelCFmPE5khus1aGr6eqGRgYGBhYYAK4AFYTkE0BAJ3VGzMkM6nPAAAAAElFTkSuQmCC'); }
+.face[data-face="back"]   { transform:rotateY(180deg) translateZ(64px); background-image:url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAFklEQVR4nGP8f6X1PwMewIRPcvgoAABy+wNn3g7ghQAAAABJRU5ErkJggg=='); }
+.face[data-face="right"]  { transform:rotateY(90deg) translateZ(64px);  background-image:url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAL0lEQVR4nGP8f6X1PwMewIRPkigFjFxcXBhWfD1VDWezIHMYGBgYuM1aUU2gvSMBIbINFcB19BIAAAAASUVORK5CYII='); }
+.face[data-face="left"]   { transform:rotateY(-90deg) translateZ(64px); background-image:url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAKklEQVR4nGP8f6X1PwMewIRPkigFLMgcbrNW/AoYGBgYvp6qRuEz0t6RACooCcFV6fuYAAAAAElFTkSuQmCC'); }
+.face[data-face="top"]    { transform:rotateX(90deg) translateZ(64px);  background-image:url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAFklEQVR4nGP8f6X1PwMewIRPcvgoAABy+wNn3g7ghQAAAABJRU5ErkJggg=='); }
+.face[data-face="bottom"] { transform:rotateX(-90deg) translateZ(64px); background-image:url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAFklEQVR4nGP8f6X1PwMewIRPcvgoAABy+wNn3g7ghQAAAABJRU5ErkJggg=='); }
+
+/* ---------- social links (bottom left) ---------- */
+#socials {
+  position:fixed;
+  left:20px;
+  bottom:20px;
+  z-index:2;
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+
+#socials a {
+  color:rgba(255,255,255,0.45);
+  display:inline-block;
+  transition:color 0.2s ease;
+}
+
+#socials #ytLink:hover { color:#ff0000; }   /* youtube red */
+#socials #dcLink:hover { color:#5865f2; }   /* discord blurple */
+
+#socials svg {
+  display:block;
+  width:20px;
+  height:20px;
+  fill:currentColor;
+}
+
+/* subtle wiggle — duration/phase randomized in js so the icons drift apart */
+@keyframes wiggle {
+  0%   { transform:rotate(0deg)  translate(0,0); }
+  25%  { transform:rotate(-6deg) translate(-1px,1px); }
+  50%  { transform:rotate(4deg)  translate(1px,-1px); }
+  75%  { transform:rotate(-3deg) translate(-1px,-1px); }
+  100% { transform:rotate(0deg)  translate(0,0); }
+}
+
+/* ---------- entry gate ---------- */
+#gate {
+  position:fixed;
+  inset:0;
+  z-index:100;
+  background:#000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:opacity 0.9s ease;
+}
+
+#gate.hidden {
+  opacity:0;
+  pointer-events:none;
+}
+
+#enterBtn {
+  background:rgba(255,255,255,0.08);
+  color:#fff;
+  border:1px solid rgba(255,255,255,0.35);
+  border-radius:980px;
+  padding:18px 56px;
+  font-family:inherit;
+  font-size:20px;
+  font-weight:600;
+  letter-spacing:0.02em;
+  cursor:pointer;
+  transition:background 0.25s ease, transform 0.15s ease;
+}
+
+#enterBtn:hover  { background:rgba(255,255,255,0.18); }
+#enterBtn:active { transform:scale(0.96); }

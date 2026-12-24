@@ -1,52 +1,43 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Varjiboy</title>
-<link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Varjiboy</title>
+  <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 
   <canvas id="stars"></canvas>
 
   <div class="scene">
-    <div class="head" id="theHead">
-      <div class="face" style="transform:translateZ(64px); background-image:url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAASElEQVR4nGP8f6X1PwMewIRPkjgFNhYiDHe8wxhsLETggshiTNlf0hhuoelCFmPE5khus1aGr6eqGRgYGBhYYAK4AFYTkE0BAJ3VGzMkM6nPAAAAAElFTkSuQmCC');"></div>
-      <div class="face" style="transform:rotateY(180deg) translateZ(64px); background-image:url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAFklEQVR4nGP8f6X1PwMewIRPcvgoAABy+wNn3g7ghQAAAABJRU5ErkJggg==');"></div>
-      <div class="face" style="transform:rotateY(90deg) translateZ(64px); background-image:url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAL0lEQVR4nGP8f6X1PwMewIRPkigFjFxcXBhWfD1VDWezIHMYGBgYuM1aUU2gvSMBIbINFcB19BIAAAAASUVORK5CYII=');"></div>
-      <div class="face" style="transform:rotateY(-90deg) translateZ(64px); background-image:url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAKklEQVR4nGP8f6X1PwMewIRPkigFLMgcbrNW/AoYGBgYvp6qRuEz0t6RACooCcFV6fuYAAAAAElFTkSuQmCC');"></div>
-      <div class="face" style="transform:rotateX(90deg) translateZ(64px); background-image:url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAFklEQVR4nGP8f6X1PwMewIRPcvgoAABy+wNn3g7ghQAAAABJRU5ErkJggg==');"></div>
-      <div class="face" style="transform:rotateX(-90deg) translateZ(64px); background-image:url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAFklEQVR4nGP8f6X1PwMewIRPcvgoAABy+wNn3g7ghQAAAABJRU5ErkJggg==');"></div>
+    <div class="head">
+      <div class="face" data-face="front"></div>
+      <div class="face" data-face="back"></div>
+      <div class="face" data-face="right"></div>
+      <div class="face" data-face="left"></div>
+      <div class="face" data-face="top"></div>
+      <div class="face" data-face="bottom"></div>
     </div>
   </div>
-
-  <h1 id="title">Varjiboy</h1>
 
   <div id="gate">
-    <div class="gate-inner">
-      <button id="enterBtn">Enter</button>
-    </div>
+    <button id="enterBtn">Enter</button>
   </div>
 
-  <!-- social links: bottom-left, youtube on top of discord, 20px apart -->
   <div id="socials">
     <a id="ytLink" href="#" target="_blank" rel="noopener" aria-label="YouTube">
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
-        <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.5 15.5v-7L15.8 12l-6.3 3.5z"/>
-      </svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.5 15.5v-7L15.8 12l-6.3 3.5z"/></svg>
     </a>
     <a id="dcLink" href="#" target="_blank" rel="noopener" aria-label="Discord">
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
-        <path d="M20.3 4.4A19.8 19.8 0 0 0 15.9 3c-.2.4-.4.9-.6 1.3a18.3 18.3 0 0 0-6.6 0L8.1 3a19.8 19.8 0 0 0-4.4 1.4C1.3 9.1.6 13.7.9 18.2a20 20 0 0 0 6 3c.5-.7.9-1.4 1.3-2.2-.7-.3-1.4-.6-2-1l.5-.4a14.2 14.2 0 0 0 10.6 0l.5.4c-.6.4-1.3.7-2 1 .4.8.8 1.5 1.3 2.2a20 20 0 0 0 6-3c.4-5.1-.7-9.6-2.8-13.8zM8.7 15.3c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-1 2.4-2.1 2.4zm6.6 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4z"/>
-      </svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.9 3c-.2.4-.4.9-.6 1.3a18.3 18.3 0 0 0-6.6 0L8.1 3a19.8 19.8 0 0 0-4.4 1.4C1.3 9.1.6 13.7.9 18.2a20 20 0 0 0 6 3c.5-.7.9-1.4 1.3-2.2-.7-.3-1.4-.6-2-1l.5-.4a14.2 14.2 0 0 0 10.6 0l.5.4c-.6.4-1.3.7-2 1 .4.8.8 1.5 1.3 2.2a20 20 0 0 0 6-3c.4-5.1-.7-9.6-2.8-13.8zM8.7 15.3c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-1 2.4-2.1 2.4zm6.6 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.4-2.1 2.4z"/></svg>
     </a>
   </div>
 
   <audio id="bgm" preload="auto">
-    <source src="song.m4a" type="audio/mp4">
+    <source src="assets/song.m4a" type="audio/mp4">
   </audio>
 
-<script src="script.js"></script>
+  <script src="js/script.js"></script>
 </body>
 </html>
