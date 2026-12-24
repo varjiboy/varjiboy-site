@@ -3,6 +3,15 @@ var audio = document.getElementById('bgm');
 var gate = document.getElementById('gate');
 var enterBtn = document.getElementById('enterBtn');
 
+// ---- social icon wiggle ----
+// tiny random wiggle, each icon on its own phase so they never sync
+var icons = document.querySelectorAll('#socials a');
+for (var i = 0; i < icons.length; i++) {
+  var dur = 2 + Math.random() * 2;       // 2-4s per cycle
+  var delay = -(Math.random() * 2);      // negative = starts mid-cycle, offset from others
+  icons[i].style.animation = 'wiggle ' + dur + 's ease-in-out ' + delay + 's infinite';
+}
+
 // ---- starfield ----
 // Star positions are stored as fractions of the screen (0-1) so the map
 // scales with the window instead of regenerating on resize.
