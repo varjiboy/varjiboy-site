@@ -17,15 +17,85 @@ body {
   font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display',Helvetica,Arial,sans-serif;
 }
 
-/* "Varjiboy" title under the head */
+/* "Varjiboy" — liquid glass title, maximum effort */
+.glass-wrap {
+  position:relative;
+  z-index:3;
+  padding:28px 64px;
+  border-radius:32px;
+  /* frosted body: the starfield + head show through, blurred */
+  background:linear-gradient(135deg,
+    rgba(255,255,255,0.10) 0%,
+    rgba(255,255,255,0.03) 45%,
+    rgba(255,255,255,0.08) 100%);
+  -webkit-backdrop-filter:blur(18px) saturate(1.6);
+  backdrop-filter:blur(18px) saturate(1.6);
+  /* glass edges: bright top-left rim, dark bottom-right, soft inner shadow */
+  border:1px solid rgba(255,255,255,0.22);
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,0.35),          /* top inner highlight */
+    inset 0 -1px 1px rgba(255,255,255,0.06),         /* bottom inner */
+    inset 1px 0 1px rgba(255,255,255,0.10),          /* left inner */
+    inset -1px 0 1px rgba(255,255,255,0.08),         /* right inner */
+    0 20px 60px rgba(0,0,0,0.55),                    /* drop shadow under glass */
+    0 2px 8px rgba(0,0,0,0.35);
+  overflow:hidden;
+}
+/* moving specular sheen sweeping across the glass */
+.glass-sheen {
+  position:absolute;
+  inset:-2px;
+  pointer-events:none;
+  background:linear-gradient(115deg,
+    transparent 0%,
+    transparent 38%,
+    rgba(255,255,255,0.16) 48%,
+    rgba(255,255,255,0.05) 55%,
+    transparent 65%);
+  mix-blend-mode:screen;
+  animation:sheen 7s ease-in-out infinite;
+  z-index:1;
+}
+@keyframes sheen {
+  0%   { transform:translateX(-100%); }
+  60%  { transform:translateX(100%); }
+  100% { transform:translateX(100%); }
+}
+/* soft glow halo around the glass */
+.glass-wrap::before {
+  content:"";
+  position:absolute;
+  inset:-40px;
+  z-index:-1;
+  background:radial-gradient(ellipse at center,
+    rgba(255,255,255,0.12) 0%,
+    rgba(255,255,255,0.04) 45%,
+    transparent 70%);
+  filter:blur(6px);
+}
+/* refraction glint at the top edge */
+.glass-wrap::after {
+  content:"";
+  position:absolute;
+  top:0; left:8%; right:8%;
+  height:1px;
+  background:linear-gradient(90deg,
+    transparent 0%,
+    rgba(255,255,255,0.55) 50%,
+    transparent 100%);
+  filter:blur(0.5px);
+}
 #title {
+  position:relative;
+  z-index:2;
   font-family:'SF Pro',-apple-system,BlinkMacSystemFont,'SF Pro Display',Helvetica,Arial,sans-serif;
   font-weight:700;
-  font-size:48px;
+  font-size:56px;
   color:#fff;
   letter-spacing:0.02em;
   text-align:center;
-  z-index:3;
+  /* faint glassy text shadow so the letters feel etched into the glass */
+  text-shadow:0 1px 2px rgba(0,0,0,0.4), 0 0 18px rgba(255,255,255,0.25);
 }
 
 /* starfield background */
