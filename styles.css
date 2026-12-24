@@ -1,0 +1,57 @@
+/* dont touch any of this, it works */
+* { margin:0; padding:0; box-sizing:border-box; }
+html,body { height:100%; }
+body {
+  background:#000;
+  overflow:hidden;
+  display:flex; align-items:center; justify-content:center;
+  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display',Helvetica,Arial,sans-serif;
+}
+
+/* the enter screen thing */
+#gate {
+  position:fixed; inset:0; z-index:100;
+  background:#000;
+  display:flex; align-items:center; justify-content:center;
+  transition:opacity 0.9s ease;
+}
+#gate.hidden { opacity:0; pointer-events:none; }
+.gate-inner { text-align:center; }
+
+/* the button. rounded, looks nice */
+#enterBtn {
+  background:rgba(255,255,255,0.08);
+  color:#fff;
+  border:1px solid rgba(255,255,255,0.35);
+  border-radius:980px;
+  padding:18px 56px;
+  font-size:20px;
+  font-weight:600;
+  font-family:inherit;
+  letter-spacing:0.02em;
+  cursor:pointer;
+  transition:background 0.25s ease, transform 0.15s ease;
+}
+#enterBtn:hover { background:rgba(255,255,255,0.18); }
+#enterBtn:active { transform:scale(0.96); }
+
+/* 3d head box */
+.scene { position:relative; width:160px; height:160px; }
+.head {
+  position:absolute;
+  left:50%; top:50%;
+  width:128px; height:128px;
+  margin:-64px 0 0 -64px;
+  transform-style:preserve-3d;
+  animation:headspin 14s linear infinite;
+  z-index:3;
+}
+@keyframes headspin { from { transform:rotateX(-18deg) rotateY(0deg); } to { transform:rotateX(-18deg) rotateY(360deg); } }
+.face {
+  position:absolute;
+  width:128px; height:128px;
+  image-rendering:pixelated;
+  backface-visibility:hidden;
+  background-repeat:no-repeat;
+  background-size:cover;
+}
