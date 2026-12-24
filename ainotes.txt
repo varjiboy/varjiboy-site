@@ -1,0 +1,2 @@
+i removed git tool and *.sh from gitignore as there is no use 
+ainotes is for human made revision

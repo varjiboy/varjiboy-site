@@ -1,4 +1,3 @@
 .vercel
-*.sh
 !gittool.sh
-*.env
+!ainotes.txt
