@@ -17,85 +17,85 @@ body {
   font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display',Helvetica,Arial,sans-serif;
 }
 
-/* "Varjiboy" — liquid glass title, maximum effort */
-.glass-wrap {
-  position:relative;
-  z-index:3;
-  padding:28px 64px;
-  border-radius:32px;
-  /* frosted body: the starfield + head show through, blurred */
-  background:linear-gradient(135deg,
-    rgba(255,255,255,0.10) 0%,
-    rgba(255,255,255,0.03) 45%,
-    rgba(255,255,255,0.08) 100%);
-  -webkit-backdrop-filter:blur(18px) saturate(1.6);
-  backdrop-filter:blur(18px) saturate(1.6);
-  /* glass edges: bright top-left rim, dark bottom-right, soft inner shadow */
-  border:1px solid rgba(255,255,255,0.22);
-  box-shadow:
-    inset 0 1px 1px rgba(255,255,255,0.35),          /* top inner highlight */
-    inset 0 -1px 1px rgba(255,255,255,0.06),         /* bottom inner */
-    inset 1px 0 1px rgba(255,255,255,0.10),          /* left inner */
-    inset -1px 0 1px rgba(255,255,255,0.08),         /* right inner */
-    0 20px 60px rgba(0,0,0,0.55),                    /* drop shadow under glass */
-    0 2px 8px rgba(0,0,0,0.35);
-  overflow:hidden;
-}
-/* moving specular sheen sweeping across the glass */
-.glass-sheen {
-  position:absolute;
-  inset:-2px;
-  pointer-events:none;
-  background:linear-gradient(115deg,
-    transparent 0%,
-    transparent 38%,
-    rgba(255,255,255,0.16) 48%,
-    rgba(255,255,255,0.05) 55%,
-    transparent 65%);
-  mix-blend-mode:screen;
-  animation:sheen 7s ease-in-out infinite;
-  z-index:1;
-}
-@keyframes sheen {
-  0%   { transform:translateX(-100%); }
-  60%  { transform:translateX(100%); }
-  100% { transform:translateX(100%); }
-}
-/* soft glow halo around the glass */
-.glass-wrap::before {
-  content:"";
-  position:absolute;
-  inset:-40px;
-  z-index:-1;
-  background:radial-gradient(ellipse at center,
-    rgba(255,255,255,0.12) 0%,
-    rgba(255,255,255,0.04) 45%,
-    transparent 70%);
-  filter:blur(6px);
-}
-/* refraction glint at the top edge */
-.glass-wrap::after {
-  content:"";
-  position:absolute;
-  top:0; left:8%; right:8%;
-  height:1px;
-  background:linear-gradient(90deg,
-    transparent 0%,
-    rgba(255,255,255,0.55) 50%,
-    transparent 100%);
-  filter:blur(0.5px);
-}
+/* "Varjiboy" — liquid glass text effect */
 #title {
   position:relative;
-  z-index:2;
+  z-index:3;
   font-family:'SF Pro',-apple-system,BlinkMacSystemFont,'SF Pro Display',Helvetica,Arial,sans-serif;
-  font-weight:700;
-  font-size:56px;
-  color:#fff;
-  letter-spacing:0.02em;
+  font-weight:900; /* Black weight for maximum substance */
+  font-size:72px;  /* Larger */
+  letter-spacing:-0.02em;
   text-align:center;
-  /* faint glassy text shadow so the letters feel etched into the glass */
-  text-shadow:0 1px 2px rgba(0,0,0,0.4), 0 0 18px rgba(255,255,255,0.25);
+  line-height:1.1;
+  
+  /* The Liquid Glass Effect */
+  color:transparent;
+  background:linear-gradient(180deg, 
+    rgba(255,255,255,0.9) 0%,   /* Top highlight */
+    rgba(255,255,255,0.4) 40%,  /* Mid transparency */
+    rgba(255,255,255,0.1) 50%,  /* Deep refraction */
+    rgba(255,255,255,0.6) 60%,  /* Lower reflection */
+    rgba(255,255,255,0.95) 100% /* Bottom edge */
+  );
+  -webkit-background-clip:text;
+  background-clip:text;
+  
+  /* Internal shadows for depth/refraction */
+  -webkit-text-shadow:
+    0 1px 0 rgba(255,255,255,0.4),   /* Top rim light */
+    0 -1px 2px rgba(255,255,255,0.2),
+    0 2px 4px rgba(0,0,0,0.1),       /* Internal shadow */
+    0 0 20px rgba(255,255,255,0.1);  /* Soft glow */
+  text-shadow:
+    0 1px 0 rgba(255,255,255,0.4),
+    0 -1px 2px rgba(255,255,255,0.2),
+    0 2px 4px rgba(0,0,0,0.1),
+    0 0 20px rgba(255,255,255,0.1);
+
+  /* Moving specular highlight across the letters */
+  animation:liquid-shine 4s ease-in-out infinite alternate;
+}
+
+/* Simulate liquid distortion/refraction on hover */
+#title:hover {
+  filter:brightness(1.1) contrast(1.05);
+  animation-duration:2s; /* Speed up shine on hover */
+}
+
+@keyframes liquid-shine {
+  0% {
+    background-position:0% 50%;
+    filter:hue-rotate(0deg);
+  }
+  100% {
+    background-position:100% 50%;
+    filter:hue-rotate(2deg); /* Subtle color shift like real glass */
+  }
+}
+
+/* Extra glint layer using pseudo-element for complex refraction */
+#title::after {
+  content:"Varjiboy";
+  position:absolute;
+  left:0; top:0; width:100%; height:100%;
+  pointer-events:none;
+  z-index:-1;
+  color:transparent;
+  background:linear-gradient(45deg, 
+    transparent 40%, 
+    rgba(255,255,255,0.8) 50%, 
+    transparent 60%
+  );
+  -webkit-background-clip:text;
+  background-clip:text;
+  opacity:0.6;
+  mix-blend-mode:overlay;
+  animation:glint 3s ease-in-out infinite;
+}
+
+@keyframes glint {
+  0%, 100% { transform:translateX(-100%); opacity:0; }
+  50% { transform:translateX(100%); opacity:0.8; }
 }
 
 /* starfield background */
