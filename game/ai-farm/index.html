@@ -8,6 +8,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
+  <script>
+    // set the saved theme BEFORE first paint so reloads don't flash white
+    try{
+      var s = JSON.parse(localStorage.getItem('ai-farm-save-v1') || '{}');
+      if(s.theme) document.documentElement.setAttribute('data-theme', s.theme);
+    }catch(e){}
+  </script>
 </head>
 <body data-theme="light">
 
@@ -34,11 +41,17 @@
         <button data-theme="forest"><span class="swatch sw-forest"></span>forest</button>
         <button data-theme="violet"><span class="swatch sw-violet"></span>violet</button>
         <button data-theme="sand"><span class="swatch sw-sand"></span>sand</button>
-        <button data-theme="poop"><span class="swatch sw-poop"></span>poop cream</button>
-        <button data-theme="pee"><span class="swatch sw-pee"></span>dehydrated pee yellow</button>
       </div>
     </div>
   </header>
+
+  <nav class="nav" aria-label="game sections">
+    <a class="nav-link" href="#" data-view="rack">rack</a>
+    <a class="nav-link" href="#" data-view="market">market</a>
+    <a class="nav-link" href="#" data-view="achievements">achievements</a>
+    <span class="nav-spacer"></span>
+    <span class="nav-tag" id="nav-tag"></span>
+  </nav>
 
   <main class="page">
     <!-- readout: the single dominant stat -->
@@ -51,11 +64,23 @@
       <dl class="metrics">
         <div class="metric">
           <dt>compute</dt>
-          <dd id="tflops">0<span class="unit">TFLOPS</span></dd>
+          <dd id="tflops"><span class="val">0</span><span class="unit">T</span></dd>
         </div>
         <div class="metric">
           <dt>load</dt>
-          <dd id="power">0<span class="unit">watts</span><span class="unit cap" id="capacity">of 600W</span></dd>
+          <dd id="power"><span class="val">0</span><span class="unit">W</span><span class="unit cap" id="capacity">of 600W</span></dd>
+        </div>
+        <div class="metric">
+          <dt>units</dt>
+          <dd id="units"><span class="val">0</span><span class="unit">u</span></dd>
+        </div>
+        <div class="metric">
+          <dt>efficiency</dt>
+          <dd id="eff"><span class="val">0</span><span class="unit">T/W</span></dd>
+        </div>
+        <div class="metric">
+          <dt>headroom</dt>
+          <dd id="headroom"><span class="val">0</span><span class="unit">W</span></dd>
         </div>
       </dl>
     </section>
@@ -75,13 +100,48 @@
       </div>
       <div class="ledger" id="grid"></div>
     </section>
+
+    <!-- achievements -->
+    <section class="ach-section" aria-label="achievements">
+      <div class="rack-head">
+        <h2 class="rack-title">Achievements</h2>
+        <p class="rack-note" id="ach-note">0 / <span id="ach-total">0</span> unlocked</p>
+      </div>
+      <div class="ach-grid" id="ach-grid"></div>
+    </section>
+
+    <!-- market -->
+    <section class="market-section" id="market" aria-label="market">
+      <div class="rack-head">
+        <h2 class="rack-title">Market</h2>
+        <p class="rack-note">buy themes and upgrades with your earnings</p>
+      </div>
+      <div id="market-body"></div>
+    </section>
   </main>
 
   <div class="offline-toast" id="offline-toast" role="status"></div>
+  <div class="notif-stack" id="notif-stack" aria-live="polite"></div>
+
+  <!-- reset confirm modal -->
+  <div class="modal-overlay" id="reset-overlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="reset-title">
+      <h3 class="modal-title" id="reset-title">Reset the farm?</h3>
+      <p class="modal-body">This wipes your money, hardware, and achievements. It can't be undone.</p>
+      <div class="modal-actions">
+        <button class="ghost" id="reset-cancel">cancel</button>
+        <button class="danger" id="reset-confirm">reset farm</button>
+      </div>
+    </div>
+  </div>
 
   <footer class="foot">
     <span class="hint">every TFLOPS earns $1/s · <span id="save-note"></span></span>
-    <button class="reset" id="reset">reset farm</button>
+    <div class="foot-actions">
+      <button class="ghost" id="market-btn">market</button>
+      <button class="ghost" id="debug-btn">debug</button>
+      <button class="reset" id="reset">reset farm</button>
+    </div>
   </footer>
 
   <script src="js/hardware.js"></script>
