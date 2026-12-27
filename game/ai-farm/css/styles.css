@@ -51,6 +51,18 @@ body[data-theme="sunset"]{--accent:#d95f18}
 body[data-theme="forest"]{--accent:#3d8b5c}
 body[data-theme="violet"]{--accent:#7c5cd6}
 body[data-theme="sand"]{--accent:#a8762a}
+body[data-theme="poop"]{--accent:#8a5a2b}
+body[data-theme="pee"]{--accent:#c79100}
+
+/* joke themes are light-background (not in the dark list above) */
+body[data-theme="poop"]{
+  --paper:#efe7d7; --surface:#faf6ec; --surface-2:#e4d9c3;
+  --ink:#3a2e20; --muted:#8a7a60; --line:#dccfb4;
+}
+body[data-theme="pee"]{
+  --paper:#f7f2c9; --surface:#fdfbe8; --surface-2:#efe8ae;
+  --ink:#3d3410; --muted:#8a7f45; --line:#e3d98a;
+}
 
 *{box-sizing:border-box; user-select:none; -webkit-user-select:none}
 :focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:var(--r-sm)}
@@ -108,6 +120,7 @@ body{
 .sw-ocean{background:#1f8fae}  .sw-sunset{background:#d95f18}
 .sw-forest{background:#3d8b5c} .sw-violet{background:#7c5cd6}
 .sw-sand{background:#a8762a}
+.sw-poop{background:#8a5a2b}   .sw-pee{background:#c79100}
 
 /* ---------- page ---------- */
 .page{max-width:64rem; margin:0 auto; padding:var(--s5) var(--s5) var(--s6)}

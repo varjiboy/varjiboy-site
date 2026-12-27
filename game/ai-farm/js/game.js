@@ -8,7 +8,8 @@ const curLabel = document.getElementById('cur-label');
 const menuBtns = [...document.querySelectorAll('.menu button')];
 const themeMap = { light:['sw-light','light'], dark:['sw-dark','dark'], lime:['sw-lime','lime'], cherry:['sw-cherry','cherry'],
                    ocean:['sw-ocean','ocean'], sunset:['sw-sunset','sunset'], forest:['sw-forest','forest'],
-                   violet:['sw-violet','violet'], sand:['sw-sand','sand'] };
+                   violet:['sw-violet','violet'], sand:['sw-sand','sand'],
+                   poop:['sw-poop','poop cream'], pee:['sw-pee','dehydrated pee yellow'] };
 function applyTheme(t){
   document.body.dataset.theme = t;
   const [cls,label] = themeMap[t];
