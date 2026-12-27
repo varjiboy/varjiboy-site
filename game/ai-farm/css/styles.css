@@ -264,6 +264,22 @@ body.brownout .hero-sub .up{color:var(--warn)}
   .rack-controls{width:100%; justify-content:space-between}
 }
 
+/* ---------- pee splash ---------- */
+.drop{
+  position:fixed; z-index:60; pointer-events:none;
+  width:.55rem; height:.55rem; border-radius:50%;
+  background:var(--accent); /* pee theme accent = amber */
+  transform:translate(-50%,-50%);
+  animation:drop-fly .6s ease-out forwards;
+}
+@keyframes drop-fly{
+  0%{transform:translate(-50%,-50%) scale(1); opacity:1}
+  100%{transform:translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(.3); opacity:0}
+}
+@media (prefers-reduced-motion: reduce){
+  .drop{animation:none; display:none}
+}
+
 /* ---------- reduced motion ---------- */
 @media (prefers-reduced-motion: reduce){
   *{transition:none!important; animation:none!important; scroll-behavior:auto!important}

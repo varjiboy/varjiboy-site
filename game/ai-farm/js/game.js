@@ -133,7 +133,27 @@ function buy(i, n){
   if(!Number.isFinite(c) || money.val < c) return;
   money.val -= c;
   counts[i] += qty;
+  splash(document.getElementById('b'+i));
   render();
+}
+
+// pee-theme splash: droplets burst from the buy button
+function splash(btn){
+  if(!btn || document.body.dataset.theme !== 'pee') return;
+  const r = btn.getBoundingClientRect();
+  const x = r.left + r.width/2, y = r.top + r.height/2;
+  const n = 12;
+  for(let k=0; k<n; k++){
+    const d = document.createElement('span');
+    d.className = 'drop';
+    const ang = (Math.PI * 2 * k)/n + Math.random()*0.4;
+    const dist = 34 + Math.random()*26;
+    d.style.setProperty('--dx', Math.cos(ang)*dist + 'px');
+    d.style.setProperty('--dy', Math.sin(ang)*dist - 6 + 'px');
+    d.style.left = x+'px'; d.style.top = y+'px';
+    document.body.appendChild(d);
+    setTimeout(()=>d.remove(), 600);
+  }
 }
 
 // ---------- build rack ledger rows ----------
