@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Farm — homelab datacenter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-theme="light">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-name">AI <span class="farm">Farm</span></span>
+      <span class="tagline">a homelab datacenter</span>
+    </div>
+
+    <!-- theme switcher -->
+    <div class="switcher" id="switcher">
+      <button class="switcher-btn" id="switcher-btn" aria-haspopup="menu" aria-expanded="false">
+        <span class="swatch sw-light" id="cur-swatch"></span>
+        <span id="cur-label">light</span>
+        <span class="chev"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+      </button>
+      <div class="menu" role="menu">
+        <button data-theme="light" class="active"><span class="swatch sw-light"></span>light</button>
+        <button data-theme="dark"><span class="swatch sw-dark"></span>dark</button>
+        <button data-theme="lime"><span class="swatch sw-lime"></span>lime</button>
+        <button data-theme="cherry"><span class="swatch sw-cherry"></span>cherry</button>
+        <button data-theme="ocean"><span class="swatch sw-ocean"></span>ocean</button>
+        <button data-theme="sunset"><span class="swatch sw-sunset"></span>sunset</button>
+        <button data-theme="forest"><span class="swatch sw-forest"></span>forest</button>
+        <button data-theme="violet"><span class="swatch sw-violet"></span>violet</button>
+        <button data-theme="sand"><span class="swatch sw-sand"></span>sand</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <!-- readout: the single dominant stat -->
+    <section class="readout" aria-label="farm status">
+      <div>
+        <p class="hero-label">operating budget</p>
+        <h1 class="hero-money" id="money">$0.00</h1>
+        <p class="hero-sub">earning <span class="up" id="income">$0.00</span> per second <span class="income-sub" id="income-sub"></span></p>
+      </div>
+      <dl class="metrics">
+        <div class="metric">
+          <dt>compute</dt>
+          <dd id="tflops">0<span class="unit">TFLOPS</span></dd>
+        </div>
+        <div class="metric">
+          <dt>load</dt>
+          <dd id="power">0<span class="unit">watts</span><span class="unit cap" id="capacity">of 600W</span></dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- rack ledger -->
+    <section aria-label="hardware rack">
+      <div class="rack-head">
+        <h2 class="rack-title">The rack</h2>
+        <div class="rack-controls">
+          <div class="qty" role="group" aria-label="buy quantity">
+            <button class="qty active" data-qty="1">1x</button>
+            <button class="qty" data-qty="10">10x</button>
+            <button class="qty" data-qty="max">Max</button>
+          </div>
+          <p class="rack-note" id="rack-note">no hardware installed</p>
+        </div>
+      </div>
+      <div class="ledger" id="grid"></div>
+    </section>
+  </main>
+
+  <div class="offline-toast" id="offline-toast" role="status"></div>
+
+  <footer class="foot">
+    <span class="hint">every TFLOPS earns $1/s · <span id="save-note"></span></span>
+    <button class="reset" id="reset">reset farm</button>
+  </footer>
+
+  <script src="js/hardware.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
